@@ -1,7 +1,8 @@
 #using matplot lib to plot a line graph regression of autoimmune possible treatment with high possible success rate medicines
+from collections import defaultdict
+
 import matplotlib.pyplot as plt
 import numpy as np
-from collections import defaultdict
 
 # Data for medicines for autoimmune diseases with effectiveness rates (%)
 medicines = [
