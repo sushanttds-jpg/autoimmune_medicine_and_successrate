@@ -16,6 +16,17 @@ def load_medicines(path=DATA_FILE):
                 for r in csv.DictReader(f)]
 
 
+def category_summary(medicines):
+    """Per drug class: how many medicines, and the lowest, average and highest success rate."""
+    groups = defaultdict(list)
+    for med in medicines:
+        groups[med["category"]].append(med["success_rate"])
+    return {
+        category: {"count": len(rates), "min": min(rates), "mean": sum(rates) / len(rates), "max": max(rates)}
+        for category, rates in groups.items()
+    }
+
+
 OUT_FILE = Path(__file__).resolve().parent / "medicine_visualization.png"
 
 
@@ -107,6 +118,8 @@ def main():
     plt.tight_layout()
 
     plt.savefig(OUT_FILE, dpi=120)
+    for category, stats in sorted(category_summary(medicines).items(), key=lambda kv: -kv[1]["mean"]):
+        print(f"{category:20s} n={stats['count']:2d}  mean {stats['mean']:.1f}%  range {stats['min']}-{stats['max']}%")
     plt.show()
 
 
