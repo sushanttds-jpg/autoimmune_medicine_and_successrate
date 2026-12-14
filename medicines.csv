@@ -1,0 +1,21 @@
+name,success_rate,category
+Methotrexate,75,DMARDs
+Hydroxychloroquine,65,Antimalarials
+Sulfasalazine,60,DMARDs
+Infliximab (TNF inhibitor),85,Biologics
+Etanercept (TNF inhibitor),80,Biologics
+Adalimumab (TNF inhibitor),82,Biologics
+Rituximab (B-cell inhibitor),88,Biologics
+Abatacept (T-cell modulator),78,Biologics
+Tocilizumab (IL-6 inhibitor),86,Biologics
+Anakinra (IL-1 inhibitor),72,Biologics
+Baricitinib (JAK inhibitor),84,JAK Inhibitors
+Tofacitinib (JAK inhibitor),83,JAK Inhibitors
+Upadacitinib (JAK inhibitor),85,JAK Inhibitors
+Prednisolone (Corticosteroid),70,Corticosteroids
+Azathioprine,58,Immunosuppressants
+Mycophenolate Mofetil,68,Immunosuppressants
+Leflunomide,72,DMARDs
+Certolizumab Pegol,81,Biologics
+Golimumab,79,Biologics
+Belimumab (B-LyS inhibitor),76,Biologics

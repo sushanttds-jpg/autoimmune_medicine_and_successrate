@@ -1,32 +1,22 @@
 #using matplot lib to plot a line graph regression of autoimmune possible treatment with high possible success rate medicines
+import csv
 from collections import defaultdict
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Data for medicines for autoimmune diseases with effectiveness rates (%)
-medicines = [
-    {"name": "Methotrexate", "success_rate": 75, "category": "DMARDs"},
-    {"name": "Hydroxychloroquine", "success_rate": 65, "category": "Antimalarials"},
-    {"name": "Sulfasalazine", "success_rate": 60, "category": "DMARDs"},
-    {"name": "Infliximab (TNF inhibitor)", "success_rate": 85, "category": "Biologics"},
-    {"name": "Etanercept (TNF inhibitor)", "success_rate": 80, "category": "Biologics"},
-    {"name": "Adalimumab (TNF inhibitor)", "success_rate": 82, "category": "Biologics"},
-    {"name": "Rituximab (B-cell inhibitor)", "success_rate": 88, "category": "Biologics"},
-    {"name": "Abatacept (T-cell modulator)", "success_rate": 78, "category": "Biologics"},
-    {"name": "Tocilizumab (IL-6 inhibitor)", "success_rate": 86, "category": "Biologics"},
-    {"name": "Anakinra (IL-1 inhibitor)", "success_rate": 72, "category": "Biologics"},
-    {"name": "Baricitinib (JAK inhibitor)", "success_rate": 84, "category": "JAK Inhibitors"},
-    {"name": "Tofacitinib (JAK inhibitor)", "success_rate": 83, "category": "JAK Inhibitors"},
-    {"name": "Upadacitinib (JAK inhibitor)", "success_rate": 85, "category": "JAK Inhibitors"},
-    {"name": "Prednisolone (Corticosteroid)", "success_rate": 70, "category": "Corticosteroids"},
-    {"name": "Azathioprine", "success_rate": 58, "category": "Immunosuppressants"},
-    {"name": "Mycophenolate Mofetil", "success_rate": 68, "category": "Immunosuppressants"},
-    {"name": "Leflunomide", "success_rate": 72, "category": "DMARDs"},
-    {"name": "Certolizumab Pegol", "success_rate": 81, "category": "Biologics"},
-    {"name": "Golimumab", "success_rate": 79, "category": "Biologics"},
-    {"name": "Belimumab (B-LyS inhibitor)", "success_rate": 76, "category": "Biologics"},
-]
+DATA_FILE = Path(__file__).resolve().parent / "medicines.csv"
+
+
+def load_medicines(path=DATA_FILE):
+    """Read the medicines table: one dict per row with name, success_rate (%) and category."""
+    with open(path, newline="") as f:
+        return [{"name": r["name"], "success_rate": int(r["success_rate"]), "category": r["category"]}
+                for r in csv.DictReader(f)]
+
+
+medicines = load_medicines()
 
 # Extract names and success rates
 medicine_names = [med["name"] for med in medicines]
