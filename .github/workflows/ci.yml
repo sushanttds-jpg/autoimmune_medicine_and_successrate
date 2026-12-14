@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install ruff==0.17.6
+      - name: Lint with Ruff
+        run: ruff check .
+      - name: Run tests
+        run: python -m unittest discover tests -v
+      - name: Draw the figure
+        run: python autoimmune_medicines_success_rate.py
