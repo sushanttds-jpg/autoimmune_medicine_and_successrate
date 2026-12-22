@@ -1,19 +1,21 @@
 # Autoimmune Medicine Success Rates
 
+[![CI](https://github.com/sushanttds-jpg/autoimmune_medicine_and_successrate/actions/workflows/ci.yml/badge.svg)](https://github.com/sushanttds-jpg/autoimmune_medicine_and_successrate/actions)
+
 A Python visualization comparing reported success rates of 20 medicines used for autoimmune conditions (such as lupus and rheumatoid arthritis), grouped by drug class: DMARDs, biologics, JAK inhibitors, corticosteroids, immunosuppressants and antimalarials.
 
 ![Medicine success rate charts](medicine_visualization.png)
 
 ## What it shows
 
-One figure with six panels:
+One figure with four panels, using one colour per drug class throughout:
 
-1. Success rate of each medicine
-2. Medicines sorted by success rate
-3. How many medicines fall in each drug class
-4. Spread of success rates within each class (box plot)
-5. All medicines as a scatter, with biologics highlighted
-6. Average success rate per class
+1. Every medicine, sorted by success rate
+2. How many medicines are in each class
+3. Average success rate per class
+4. The individual medicines behind each class average
+
+Two classes (corticosteroids and antimalarials) have only one medicine, so their "average" is just that medicine.
 
 ## About the data
 
@@ -38,7 +40,7 @@ python -m unittest discover tests
 
 ## Tech stack
 
-Python 3, Matplotlib, NumPy
+Python 3, Matplotlib
 
 ## Motivation
 
