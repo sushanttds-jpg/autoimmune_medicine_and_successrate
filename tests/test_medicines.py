@@ -29,6 +29,15 @@ class TestLoadMedicines(unittest.TestCase):
             self.assertEqual(m.load_medicines(path), [{"name": "DrugA", "success_rate": 70, "category": "Class1"}])
 
 
+class TestClassColor(unittest.TestCase):
+    def test_every_class_in_the_data_has_its_own_colour(self):
+        classes = {x["category"] for x in m.load_medicines()}
+        self.assertEqual(len({m.class_color(c) for c in classes}), len(classes))
+
+    def test_a_new_class_gets_the_spare_colour(self):
+        self.assertEqual(m.class_color("Gold salts"), m.OTHER_COLOR)
+
+
 class TestCategorySummary(unittest.TestCase):
     def test_counts_and_stats(self):
         meds = [{"name": "a", "success_rate": 60, "category": "X"},

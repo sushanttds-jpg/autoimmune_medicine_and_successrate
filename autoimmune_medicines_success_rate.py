@@ -18,6 +18,7 @@ CLASS_COLORS = {
     "Immunosuppressants": "#5b6470",
     "Antimalarials": "#d6336c",
 }
+OTHER_COLOR = "#b4bcc6"  # for a class added to medicines.csv but not listed above
 
 
 def load_medicines(path=DATA_FILE):
@@ -25,6 +26,10 @@ def load_medicines(path=DATA_FILE):
     with open(path, newline="") as f:
         return [{"name": r["name"], "success_rate": int(r["success_rate"]), "category": r["category"]}
                 for r in csv.DictReader(f)]
+
+
+def class_color(category):
+    return CLASS_COLORS.get(category, OTHER_COLOR)
 
 
 def category_summary(medicines):
@@ -42,7 +47,7 @@ def main():
     medicines = sorted(load_medicines(), key=lambda med: med["success_rate"])
     summary = category_summary(medicines)
     classes = sorted(summary, key=lambda c: summary[c]["mean"])
-    class_colors = [CLASS_COLORS[c] for c in classes]
+    class_colors = [class_color(c) for c in classes]
     rates_by_class = [[m["success_rate"] for m in medicines if m["category"] == c] for c in classes]
 
     fig, axes = plt.subplot_mosaic([["medicines", "count"], ["medicines", "average"], ["medicines", "spread"]],
@@ -51,10 +56,10 @@ def main():
     # 1. Every medicine, sorted. Bars start at 0 so their lengths can be compared.
     ax = axes["medicines"]
     rates = [m["success_rate"] for m in medicines]
-    bars = ax.barh([m["name"] for m in medicines], rates, color=[CLASS_COLORS[m["category"]] for m in medicines])
+    bars = ax.barh([m["name"] for m in medicines], rates, color=[class_color(m["category"]) for m in medicines])
     ax.bar_label(bars, fmt="%d%%", padding=3, fontsize=9)
     ax.set_title("Success rate of each medicine, sorted", loc="left", fontweight="bold")
-    ax.legend(handles=[Patch(color=CLASS_COLORS[c], label=c) for c in reversed(classes)],
+    ax.legend(handles=[Patch(color=class_color(c), label=c) for c in reversed(classes)],
               loc="lower center", bbox_to_anchor=(0.4, -0.13), ncols=3, frameon=False)
 
     # 2. How many medicines are in each class
